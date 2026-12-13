@@ -5,7 +5,9 @@ import { BOARD_W, BOARD_H, terrainAt } from './maps.js';
 import { STATUS_INFO } from './units.js';
 import { key } from './rules.js';
 
+// Design tile size; the canvas displays it scaled to 68px so the HUD fits 720p.
 export const TILE = 72;
+const DISPLAY_SCALE = 68 / 72;
 
 const C = {
   plainA: '#2b3a4d', plainB: '#263445', path: '#33465e',
@@ -28,6 +30,7 @@ function hash(x, y, n) {
 }
 
 export function drawBoard(ctx, state, timeMs) {
+  ctx.setTransform(DISPLAY_SCALE, 0, 0, DISPLAY_SCALE, 0, 0);
   ctx.clearRect(0, 0, BOARD_W * TILE, BOARD_H * TILE);
   for (let y = 0; y < BOARD_H; y++) for (let x = 0; x < BOARD_W; x++) drawTerrain(ctx, state, x, y, timeMs);
   drawOverlays(ctx, state);
@@ -50,7 +53,6 @@ function drawTerrain(ctx, state, x, y, timeMs) {
   if (t === '~') ctx.fillStyle = C.water;
   if (t === '=') ctx.fillStyle = C.bridge;
   if (t === '#') ctx.fillStyle = C.wallDark;
-  if (t === 'B') ctx.fillStyle = '#3a3categories';
   if (t === 'B') ctx.fillStyle = '#3a3226';
   tileRect(ctx, x, y);
   // Stone speckle, fixed per tile.
@@ -175,8 +177,9 @@ function drawOverlays(ctx, state) {
       ctx.strokeRect(t.x * TILE + inset, t.y * TILE + inset, TILE - inset * 2, TILE - inset * 2);
     }
   };
-  if (state.rangeTiles) paint(state.rangeTiles, C.range, C.rangeEdge, 6);
   if (state.moveTiles) paint([...state.moveTiles.values()], C.move, C.moveEdge, 3);
+  // Range painted after movement so red stays readable where the two overlap.
+  if (state.rangeTiles) paint(state.rangeTiles, C.range, C.rangeEdge, 9);
   if (state.blastTiles) paint(state.blastTiles, C.blast, C.blastEdge, 2);
   if (state.pathPreview && state.pathPreview.length > 1) {
     ctx.fillStyle = '#ffffff';
@@ -239,8 +242,8 @@ function ring(ctx, cx, cy, r, color, width) {
 
 function drawBody(ctx, u) {
   const watch = u.side === 'watch';
-  const cloak = watch ? C.emberDeep : C.boneShade;
-  const cloth = watch ? C.ember : C.bone;
+  const cloak = watch ? C.emberDeep : u.kind === 'shade' ? '#232c3a' : C.boneShade;
+  const cloth = watch ? C.ember : u.kind === 'shade' ? '#3d4a5f' : C.bone;
   const skin = watch ? '#f0c297' : '#ddd3ba';
 
   if (u.kind === 'rider') return drawRider(ctx, cloak, cloth, skin);
@@ -257,14 +260,16 @@ function drawBody(ctx, u) {
   ctx.closePath(); ctx.fill();
   // Belt
   ctx.fillStyle = C.ink; ctx.fillRect(-12, -16, 24, 5);
-  // Head
-  ctx.fillStyle = skin;
-  ctx.beginPath(); ctx.arc(0, -42, 10, 0, 7); ctx.fill();
+  // Hood behind the head, then a big readable face
   if (watch) {
-    // Hood in class colour
     ctx.fillStyle = cloak;
-    ctx.beginPath(); ctx.arc(0, -44, 12, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
-    ctx.fillRect(-12, -46, 24, 5);
+    ctx.beginPath(); ctx.arc(0, -43, 14, 0, 7); ctx.fill();
+  }
+  ctx.fillStyle = skin;
+  ctx.beginPath(); ctx.arc(0, -42, 11, 0, 7); ctx.fill();
+  if (watch) {
+    ctx.fillStyle = '#241a0e';
+    ctx.beginPath(); ctx.arc(-4, -42, 2, 0, 7); ctx.arc(4, -42, 2, 0, 7); ctx.fill();
   } else {
     // Hollow eyes: two dark pits
     ctx.fillStyle = '#14100a';

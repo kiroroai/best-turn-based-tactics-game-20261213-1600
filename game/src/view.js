@@ -111,14 +111,14 @@ function renderActions(state, handlers) {
 }
 
 function renderIntent(state) {
-  const lines = intentLines(state).slice(0, 4);
+  const lines = intentLines(state).slice(0, 2);
   $('intent-card').innerHTML = '<h3>Enemy intent (badge = target)</h3>'
     + (lines.length ? '<ul>' + lines.map((l) => '<li>' + l + '</li>').join('') + '</ul>'
       : '<p style="margin:0">No Hollow remain.</p>');
 }
 
 function renderLog(state) {
-  $('log').innerHTML = state.log.slice(-4).map((l) => '<li>' + l + '</li>').join('');
+  $('log').innerHTML = state.log.slice(-3).map((l) => '<li>' + l + '</li>').join('');
 }
 
 export function showBanner(text, ms = 1400) {
@@ -136,7 +136,7 @@ export function showDraft(state, choices, onPick) {
   const overlay = $('overlay-screen');
   const roster = state.units.filter((u) => u.side === 'watch')
     .map((u) => '<span class="roster-chip">' + u.name + ' ' + Math.max(0, u.hp) + '/' + u.maxHp + ' HP</span>').join('');
-  overlay.innerHTML = '<p class="title-kicker">Map ' + (state.mapIndex + 1) + ' of 3 cleared. The watch rests by the beacon.</p>'
+  overlay.innerHTML = '<p class="title-kicker">Map ' + (state.mapIndex + 1) + ' of 3 cleared. Next: Map ' + (state.mapIndex + 2) + ' of 3, the watch rests by the beacon.</p>'
     + '<h2>Draft one upgrade</h2>'
     + '<div class="draft-cards">' + choices.map((c, i) =>
       '<button type="button" class="draft-card" data-pick="' + i + '">'

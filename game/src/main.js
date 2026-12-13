@@ -689,7 +689,7 @@ function frame(timeMs) {
 // ---------- Boot, screenshot staging, autotest ----------
 
 const api = {
-  state, startMap, newCampaign, enterMovePhase, enterActionPhase, enterTargetPhase,
+  state, startMap, newCampaign, enterMovePhase, enterActionPhase, enterTargetPhase, checkMapEnd,
   setPreview, refresh, logLine, showBanner, hideBanner, clearOverlays,
   setCurrent(unit) {
     state.currentId = unit.id;
