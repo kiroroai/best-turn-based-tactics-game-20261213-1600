@@ -1,6 +1,9 @@
 /* Hallmark stamp: custom night-watch direction from build brief, genre playful/tactics.
    Tokens first. Ember orange is the watch, bone white is the Hollow, parchment panels,
-   one blue for movement, red only for danger. No gradient, no glass, no emoji icons. */
+   one blue for movement, red only for danger. No gradient, no glass, no emoji icons.
+   Layout reason: the board is the game, so it takes the frame; the side panel is a
+   narrow 410px column (32% of 1280) holding only the unit, the big preview numbers
+   and the actions. Legend and campaign progress live in the slim left rail. */
 :root{
   --slate:#121922; --slate-2:#1a2431; --slate-3:#232f40;
   --parchment:#f2e3c2; --parchment-2:#e6d2a8; --ink:#241a0e;
@@ -16,74 +19,101 @@ html,body{overflow-x:clip}
 body{
   margin:0; background:var(--slate); color:var(--bone);
   font-family:var(--font-body); width:1280px; height:720px; margin-inline:auto;
-  display:flex; flex-direction:column; padding:6px 12px 4px; gap:4px;
+  display:flex; flex-direction:column; padding:4px 10px; gap:3px;
 }
 button{font-family:var(--font-body); cursor:pointer}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ember); outline-offset:2px}
 button:disabled{cursor:not-allowed; opacity:.45}
 
 /* Top bar: brand, objective banner, small controls */
-#topbar{display:flex; align-items:stretch; gap:14px; height:52px}
-#brand{min-width:250px}
+#topbar{display:flex; align-items:stretch; gap:12px; height:42px}
+#brand{width:296px; flex:none}
 #brand h1{
-  margin:0; font-family:var(--font-display); font-size:31px; letter-spacing:2px;
+  margin:0; font-family:var(--font-display); font-size:27px; letter-spacing:2px;
   color:var(--ember); line-height:1;
 }
-#campaign-line{margin:3px 0 0; color:var(--muted); font-size:14px; font-weight:600}
+#campaign-line{margin:2px 0 0; color:var(--muted); font-size:12.5px; font-weight:600; white-space:nowrap}
 #objective{
   flex:1; background:var(--parchment); color:var(--ink); border-radius:var(--radius);
   border-bottom:4px solid var(--ember-deep);
-  display:flex; align-items:center; gap:14px; padding:6px 18px;
+  display:flex; align-items:center; gap:14px; padding:4px 18px;
 }
-#objective-label{font-size:13px; font-weight:800; color:var(--ember-deep); text-transform:uppercase; letter-spacing:1px}
-#objective-text{font-family:var(--font-display); font-size:27px; line-height:1}
-#objective-sub{margin-left:auto; font-size:16px; font-weight:800; background:var(--ink); color:var(--parchment); padding:4px 12px; border-radius:20px}
-#top-actions{display:flex; flex-direction:column; gap:5px}
+#objective-label{font-size:12px; font-weight:800; color:var(--ember-deep); text-transform:uppercase; letter-spacing:1px}
+#objective-text{font-family:var(--font-display); font-size:25px; line-height:1}
+#objective-sub{margin-left:auto; font-size:15px; font-weight:800; background:var(--ink); color:var(--parchment); padding:3px 12px; border-radius:20px}
+#top-actions{display:flex; flex-direction:column; gap:2px}
 #top-actions button{
   background:var(--slate-3); color:var(--bone); border:1px solid var(--line);
-  border-radius:6px; padding:4px 12px; font-size:13px; font-weight:700;
+  border-radius:6px; padding:1px 12px; font-size:11.5px; font-weight:700;
 }
 #top-actions button:hover{border-color:var(--ember); color:var(--ember)}
 
 /* Turn order strip */
-#turn-strip-wrap{display:flex; align-items:center; gap:10px; height:56px}
-#turn-strip-label{font-size:13px; font-weight:800; color:var(--muted); width:74px; line-height:1.15}
-#turn-strip{display:flex; gap:6px; list-style:none; margin:0; padding:0; flex:1}
+#turn-strip-wrap{display:flex; align-items:center; gap:10px; height:42px}
+#turn-strip-label{font-size:12px; font-weight:800; color:var(--muted); width:64px; line-height:1.15}
+#turn-strip{display:flex; gap:5px; list-style:none; margin:0; padding:0; flex:1}
 .turn-chip{
   flex:1; min-width:0; background:var(--slate-2); border:2px solid var(--line);
-  border-radius:var(--radius); padding:3px 6px 5px; text-align:center; position:relative;
+  border-radius:var(--radius); padding:2px 6px 3px; text-align:center; position:relative;
 }
-.turn-chip .chip-initial{font-family:var(--font-display); font-size:22px; font-weight:700; line-height:1.05; display:block}
-.turn-chip .chip-name{font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; display:block}
-.turn-chip .chip-hp{display:block; height:5px; background:#0a0f16; border-radius:3px; margin-top:3px; overflow:hidden}
+.turn-chip .chip-initial{font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.05; display:block}
+.turn-chip .chip-name{font-size:10.5px; font-weight:700; white-space:nowrap; overflow:hidden; display:block}
+.turn-chip .chip-hp{display:block; height:4px; background:#0a0f16; border-radius:3px; margin-top:2px; overflow:hidden}
 .turn-chip .chip-hp i{display:block; height:100%; background:var(--good)}
 .turn-chip.watch{border-color:#7a4416}.turn-chip.watch .chip-initial{color:var(--ember)}
 .turn-chip.hollow .chip-initial{color:var(--bone)}
 .turn-chip.hollow .chip-hp i{background:var(--danger)}
-.turn-chip.current{background:var(--parchment); color:var(--ink); border-color:var(--ember); transform:translateY(-3px)}
+.turn-chip.current{background:var(--parchment); color:var(--ink); border-color:var(--ember); transform:translateY(-2px)}
 .turn-chip.current .chip-initial{color:var(--ember-deep)}
 .turn-chip.done{opacity:.42}
 .turn-chip.dead{opacity:.22; text-decoration:line-through}
 
-/* Stage: board plus parchment side panel */
-#stage{display:flex; gap:12px; flex:1; min-height:0}
-#board-wrap{position:relative; width:680px; height:544px; flex:none}
+/* Stage: legend rail, big board, narrow parchment panel */
+#stage{display:flex; gap:10px; flex:1; min-height:0}
+
+#rail{
+  width:55px; flex:none; background:var(--slate-2); border:1px solid var(--line);
+  border-radius:var(--radius); padding:10px 4px 8px;
+  display:flex; flex-direction:column; align-items:center; gap:7px;
+}
+.rail-label{font-size:11px; font-weight:800; color:var(--muted); margin-top:6px}
+.rail-label:first-child{margin-top:0}
+.rail-maps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.rail-map{
+  width:34px; height:34px; border-radius:50%; border:2px solid var(--line);
+  background:var(--slate-3); color:var(--muted);
+  font-family:var(--font-display); font-size:18px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.rail-map.done{background:var(--parchment); color:var(--ink); border-color:var(--parchment-2)}
+.rail-map.current{background:var(--ember); color:#1c0f04; border-color:var(--ember-deep)}
+.rail-key{font-size:10.5px; font-weight:700; color:var(--bone); text-align:center; line-height:1.25}
+.rail-key .sw{display:block; width:30px; height:21px; margin:0 auto 2px; border-radius:4px; border:2.5px solid}
+.sw-move{background:rgba(47,155,232,.35); border-color:#8fd0ff}
+.sw-range{background:rgba(226,59,46,.35); border-color:#ff8a7a}
+.sw-blast{background:rgba(255,138,26,.42); border-color:#ffd28a}
+.sw-forest{background:#1e3a2e; border-color:#2e6b4a}
+.sw-hill{background:#6b5f45; border-color:#4a4234}
+.sw-beacon{background:#3a3226; border-color:var(--ember)}
+.rail-keys{margin:auto 0 0; font-size:10.5px; font-weight:700; color:var(--muted); text-align:center; line-height:1.5}
+
+#board-wrap{position:relative; width:775px; height:620px; flex:none}
 #board{display:block; border-radius:6px; border:3px solid #060a10; background:#1c2735}
 #banner{
-  position:absolute; left:50%; top:10px; transform:translateX(-50%);
+  position:absolute; left:50%; top:8px; transform:translateX(-50%);
   background:var(--ink); color:var(--parchment); border:3px solid var(--ember);
-  font-family:var(--font-display); font-size:25px; font-weight:700; white-space:nowrap;
-  padding:7px 24px; border-radius:var(--radius); text-align:center; pointer-events:none;
-  max-width:660px;
+  font-family:var(--font-display); font-size:24px; font-weight:700; white-space:nowrap;
+  padding:6px 24px; border-radius:var(--radius); text-align:center; pointer-events:none;
+  max-width:750px;
 }
-#title-screen,#overlay-screen{
+#title-screen{
   position:absolute; inset:0; background:rgba(10,14,20,.88); border-radius:6px;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:36px 70px; gap:14px;
+  text-align:center; padding:36px 90px; gap:14px;
 }
-#title-screen[hidden],#overlay-screen[hidden]{display:none}
+#title-screen[hidden]{display:none}
 .title-kicker{color:var(--ember); font-weight:800; font-size:16px; margin:0}
-#title-screen h2,#overlay-screen h2{
+#title-screen h2{
   font-family:var(--font-display); font-size:52px; line-height:1.05; margin:0; color:var(--parchment);
 }
 .title-copy{font-size:18px; line-height:1.45; color:var(--bone); margin:0; max-width:560px}
@@ -94,82 +124,91 @@ button:disabled{cursor:not-allowed; opacity:.45}
 #btn-start:hover,.big-action:hover{background:var(--blast)}
 .title-keys{color:var(--muted); font-size:14px; margin:0}
 
+/* Draft and endings take the whole frame: no battle HUD left behind them */
+#overlay-screen{
+  position:fixed; inset:0; z-index:20; background:#10161f;
+  border-top:8px solid var(--ember-deep);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:34px 80px; gap:20px;
+}
+#overlay-screen[hidden]{display:none}
+#overlay-screen h2{
+  font-family:var(--font-display); font-size:64px; line-height:1.05; margin:0; color:var(--parchment);
+}
+#overlay-screen .title-kicker{font-size:19px}
+
 #panel{
-  flex:1; min-width:0; background:var(--parchment); color:var(--ink);
+  width:410px; flex:none; background:var(--parchment); color:var(--ink);
   border-radius:var(--radius); border-bottom:5px solid var(--parchment-2);
-  padding:10px 14px; display:flex; flex-direction:column; gap:8px; overflow:hidden;
+  padding:12px 14px; display:flex; flex-direction:column; gap:10px; overflow:hidden;
 }
 #unit-card .unit-head{display:flex; align-items:center; gap:12px}
 .unit-badge{
-  width:54px; height:54px; flex:none; border-radius:50%;
+  width:60px; height:60px; flex:none; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-display); font-size:30px; font-weight:700;
+  font-family:var(--font-display); font-size:33px; font-weight:700;
   background:var(--ember); color:#fff7ea; border:3px solid var(--ink);
 }
 .unit-badge.hollow{background:var(--bone); color:var(--ink)}
-#unit-card h2{margin:0; font-family:var(--font-display); font-size:27px; line-height:1}
-#unit-card .unit-sub{margin:2px 0 0; font-size:14px; font-weight:700; color:#6b5322}
-.hp-row{display:flex; align-items:center; gap:10px; margin-top:7px}
-.hp-bar{flex:1; height:16px; background:#c9b183; border:2px solid var(--ink); border-radius:8px; overflow:hidden}
+#unit-card h2{margin:0; font-family:var(--font-display); font-size:29px; line-height:1}
+#unit-card .unit-sub{margin:3px 0 0; font-size:14px; font-weight:700; color:#6b5322}
+.hp-row{display:flex; align-items:center; gap:10px; margin-top:8px}
+.hp-bar{flex:1; height:17px; background:#c9b183; border:2px solid var(--ink); border-radius:8px; overflow:hidden}
 .hp-bar i{display:block; height:100%; background:var(--good)}
 .hp-bar i.low{background:var(--danger)}
 .hp-num{font-size:19px; font-weight:800; min-width:76px; text-align:right}
-.stat-row{display:flex; gap:6px; margin-top:7px; flex-wrap:wrap}
-.stat{background:#fff6e0; border:1.5px solid #c9b183; border-radius:6px; padding:2px 9px; font-size:14px; font-weight:700}
+.stat-row{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+.stat{background:#fff6e0; border:1.5px solid #c9b183; border-radius:6px; padding:3px 9px; font-size:14px; font-weight:700}
 .stat b{font-size:16px}
-.status-tag{background:var(--ink); color:var(--parchment); border-radius:6px; padding:2px 9px; font-size:13px; font-weight:800}
+.status-tag{background:var(--ink); color:var(--parchment); border-radius:6px; padding:3px 9px; font-size:13px; font-weight:800}
 
-/* Damage preview: the big numbers the judge reads */
-#preview-card{background:var(--ink); color:var(--parchment); border-radius:var(--radius); padding:8px 12px}
-#preview-card h3{margin:0 0 4px; font-size:14px; color:var(--ember); letter-spacing:.4px}
-.preview-nums{display:flex; gap:8px}
-.preview-num{flex:1; text-align:center; background:#33250f; border-radius:6px; padding:4px 2px}
+/* Damage preview: the big numbers the judge reads, dominant in the narrow panel.
+   It flexes to fill spare panel height so the numbers stay centred, never clipped. */
+#preview-card{
+  background:var(--ink); color:var(--parchment); border-radius:var(--radius); padding:10px 12px;
+  flex:1; display:flex; flex-direction:column; justify-content:center;
+}
+#preview-card h3{margin:0 0 6px; font-size:16px; color:var(--ember); letter-spacing:.4px}
+.preview-nums{display:flex; gap:7px}
+.preview-num{flex:1; text-align:center; background:#33250f; border-radius:6px; padding:6px 2px}
 .preview-num .pn-label{display:block; font-size:12px; font-weight:800; color:var(--parchment-2)}
-.preview-num .pn-value{display:block; font-family:var(--font-display); font-size:34px; font-weight:700; line-height:1.05; color:#fff}
+.preview-num .pn-value{display:block; font-family:var(--font-display); font-size:42px; font-weight:700; line-height:1.05; color:#fff}
 .preview-num.counter .pn-value{color:#ff9d8f}
-.preview-mods{margin:6px 0 0; font-size:13.5px; line-height:1.35; color:var(--parchment)}
-.preview-empty{font-size:16px; line-height:1.4; margin:4px 0; color:var(--parchment)}
+.preview-mods{margin:8px 0 0; font-size:14.5px; line-height:1.4; color:var(--parchment)}
+.preview-empty{font-size:17px; line-height:1.45; margin:4px 0; color:var(--parchment)}
 
-#action-bar{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+#action-bar{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 #action-bar button{
   background:#fff6e0; color:var(--ink); border:2.5px solid var(--ink);
-  border-radius:var(--radius); font-size:17px; font-weight:800; padding:6px;
+  border-radius:var(--radius); font-size:18px; font-weight:800; padding:9px 6px;
 }
 #action-bar button:hover:not(:disabled){background:var(--ember); color:#fff7ea}
 #action-bar button.primary{background:var(--ember-deep); color:#fff7ea}
 #action-bar button.wide{grid-column:1 / -1}
 #action-bar .btn-note{display:block; font-size:12px; font-weight:700; opacity:.75}
 
-#intent-card{font-size:13.5px; line-height:1.4}
-#intent-card h3{margin:0 0 2px; font-size:14px}
-#intent-card ul{margin:0; padding-left:17px}
-#log-card{margin-top:auto; border-top:2px solid #c9b183; padding-top:5px}
-#log-card h3{margin:0; font-size:14px}
-#log{margin:2px 0 0; padding:0; list-style:none; font-size:13.5px; line-height:1.35}
-#log li{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-
-#helpbar{
-  display:flex; gap:20px; align-items:center; height:24px;
-  font-size:14px; color:var(--muted); font-weight:600;
+#intent-line{margin:0; font-size:15px; font-weight:800; color:var(--ember-deep)}
+#panel-foot{
+  margin:0; border-top:2px solid #c9b183; padding-top:8px;
+  font-size:13.5px; line-height:1.45; font-weight:600; color:#6b5322;
 }
-#helpbar b{color:var(--move-blue)} #helpbar b.red{color:var(--danger)} #helpbar b.orange{color:var(--blast)}
-#help-keys{margin-left:auto}
 
-/* Draft and endings inside the overlay */
-.draft-cards{display:flex; gap:14px; width:100%}
+/* Draft: three big upgrade cards full width, squad roster beneath */
+.draft-cards{display:flex; gap:22px; width:100%}
 .draft-card{
   flex:1; background:var(--parchment); color:var(--ink); border:3px solid var(--ink);
-  border-radius:10px; padding:16px 12px; text-align:center;
+  border-bottom:7px solid var(--parchment-2);
+  border-radius:12px; padding:30px 24px 34px; text-align:center;
 }
 .draft-card:hover{border-color:var(--ember); transform:translateY(-4px)}
-.draft-card .draft-glyph{font-family:var(--font-display); font-size:44px; color:var(--ember-deep); display:block}
-.draft-card h3{font-family:var(--font-display); font-size:23px; margin:6px 0}
-.draft-card p{font-size:15px; line-height:1.4; margin:0}
-.roster-row{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
-.roster-chip{background:var(--slate-2); border:1.5px solid var(--line); border-radius:6px; padding:5px 12px; font-size:15px; font-weight:700}
-.grade-big{font-family:var(--font-display); font-size:110px; line-height:1; color:var(--ember)}
-.end-stats{display:flex; gap:26px; font-size:19px; font-weight:700}
-.end-stats b{display:block; font-family:var(--font-display); font-size:40px; color:var(--parchment)}
+.draft-card .draft-glyph{font-family:var(--font-display); font-size:76px; line-height:1; color:var(--ember-deep); display:block}
+.draft-card h3{font-family:var(--font-display); font-size:34px; margin:12px 0 8px}
+.draft-card p{font-size:19px; line-height:1.45; margin:0}
+.roster-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+.roster-chip{background:var(--slate-2); border:1.5px solid var(--line); color:var(--bone); border-radius:6px; padding:8px 16px; font-size:17px; font-weight:700}
+.grade-big{font-family:var(--font-display); font-size:140px; line-height:1; color:var(--ember)}
+.end-stats{display:flex; gap:34px; font-size:20px; font-weight:700}
+.end-stats b{display:block; font-family:var(--font-display); font-size:46px; color:var(--parchment)}
 
 @media (prefers-reduced-motion: reduce){
   .turn-chip.current,.draft-card:hover{transform:none}

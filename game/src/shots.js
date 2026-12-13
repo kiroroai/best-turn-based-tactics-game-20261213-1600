@@ -123,19 +123,19 @@ function stageBoss(api) {
   place(state, 'warden', 4, 3, 21);
   place(state, 'longbow', 4, 5, 16);
   place(state, 'pyrekeeper', 5, 4, 12);
-  const rider = place(state, 'rider', 6, 3, 19);
+  const rider = place(state, 'rider', 7, 2, 19);
   rider.movedTiles = 5; // charge bonus live in the preview
-  const captain = place(state, 'captain', 7, 3, 31); // on the beacon steps hill
-  place(state, 'husk', 7, 2, 14, 0);
-  place(state, 'husk', 7, 4, 18, 1);
-  place(state, 'spitter', 9, 1, 15);
+  const captain = place(state, 'captain', 8, 2, 31); // alone on the hill above the beacon
+  place(state, 'husk', 6, 1, 14, 0);
+  place(state, 'husk', 9, 4, 18, 1);
+  place(state, 'spitter', 9, 0, 15);
   place(state, 'shade', 8, 6, 10);
   place(state, 'brute', 8, 5, 26);
   state.bossReinforced = true;
   finishStaging(api, rider);
   api.enterActionPhase(rider);
   api.setPreview(rider, captain, {}, 'Rider charge strikes the Captain');
-  state.cursor = { x: 7, y: 3 };
+  state.cursor = { x: 8, y: 2 };
   api.showBanner('Reinforcements climb from the fog!', 600000);
   api.logLine('The Captain is at half health and calls reinforcements.');
   api.logLine('Rider charged 5 tiles: +3 damage ready.');

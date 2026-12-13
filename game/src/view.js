@@ -1,5 +1,7 @@
 // EMBERWATCH HUD: objective banner, turn-order strip, unit card, damage preview
-// panel with big numbers, action buttons, enemy intent list, draft and endings.
+// panel with big numbers, action buttons, one intent line, draft and endings.
+// The panel stays narrow on purpose; the board carries the detail (intent
+// badges, HP bars), so no battle log or intent list competes with it.
 
 import { STATUS_INFO } from './units.js';
 import { intentLines } from './ai.js';
@@ -13,7 +15,6 @@ export function renderHud(state, handlers) {
   renderPreview(state);
   renderActions(state, handlers);
   renderIntent(state);
-  renderLog(state);
 }
 
 function renderObjective(state) {
@@ -22,6 +23,9 @@ function renderObjective(state) {
   let sub = 'Round ' + state.round;
   if (state.map.fogTurns) sub += ' / fog in ' + Math.max(0, state.map.fogTurns - state.round + 1);
   $('objective-sub').textContent = sub;
+  document.querySelectorAll('.rail-map').forEach((el, i) => {
+    el.className = 'rail-map' + (i === state.mapIndex ? ' current' : i < state.mapIndex ? ' done' : '');
+  });
 }
 
 function renderTurnStrip(state) {
@@ -111,14 +115,10 @@ function renderActions(state, handlers) {
 }
 
 function renderIntent(state) {
-  const lines = intentLines(state).slice(0, 2);
-  $('intent-card').innerHTML = '<h3>Enemy intent (badge = target)</h3>'
-    + (lines.length ? '<ul>' + lines.map((l) => '<li>' + l + '</li>').join('') + '</ul>'
-      : '<p style="margin:0">No Hollow remain.</p>');
-}
-
-function renderLog(state) {
-  $('log').innerHTML = state.log.slice(-3).map((l) => '<li>' + l + '</li>').join('');
+  const lines = intentLines(state);
+  $('intent-line').textContent = lines.length
+    ? 'Intent: ' + lines[0].replace('Captain of the Hollow', 'Captain')
+    : 'Intent: no Hollow remain.';
 }
 
 export function showBanner(text, ms = 1400) {
@@ -131,7 +131,9 @@ export function showBanner(text, ms = 1400) {
 
 export function hideBanner() { $('banner').hidden = true; }
 
-// Between-map draft: three big upgrade cards plus the squad roster.
+// Between-map draft: full frame, three big upgrade cards, squad roster
+// beneath. The overlay covers the whole window, so no battle HUD (unit
+// card, preview panel, turn order, old objective) shows through.
 export function showDraft(state, choices, onPick) {
   const overlay = $('overlay-screen');
   const roster = state.units.filter((u) => u.side === 'watch')

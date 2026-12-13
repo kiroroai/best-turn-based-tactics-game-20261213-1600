@@ -29,8 +29,26 @@
 </section>
 
 <main id="stage">
+  <aside id="rail" aria-label="Campaign progress and tile legend">
+    <div class="rail-label">Maps</div>
+    <ol class="rail-maps">
+      <li class="rail-map current" title="Map 1: First Bell">1</li>
+      <li class="rail-map" title="Map 2: The Sunken Causeway">2</li>
+      <li class="rail-map" title="Map 3: Captain of the Hollow">3</li>
+    </ol>
+    <div class="rail-label">Tiles</div>
+    <div class="rail-key"><span class="sw sw-move"></span>Move</div>
+    <div class="rail-key"><span class="sw sw-range"></span>Range</div>
+    <div class="rail-key"><span class="sw sw-blast"></span>Blast</div>
+    <div class="rail-label">Ground</div>
+    <div class="rail-key"><span class="sw sw-forest"></span>Cover</div>
+    <div class="rail-key"><span class="sw sw-hill"></span>High</div>
+    <div class="rail-key"><span class="sw sw-beacon"></span>Beacon</div>
+    <p class="rail-keys">Arrows<br>Enter<br>Esc<br>Tab</p>
+  </aside>
+
   <div id="board-wrap">
-    <canvas id="board" width="680" height="544" aria-label="Tactics board, 10 by 8 grid"></canvas>
+    <canvas id="board" width="775" height="620" aria-label="Tactics board, 10 by 8 grid"></canvas>
     <div id="banner" hidden></div>
     <div id="title-screen" hidden>
       <p class="title-kicker">Five signal-keepers. Three beacon towers. One long night.</p>
@@ -48,20 +66,11 @@
     <section id="unit-card"></section>
     <section id="preview-card" aria-label="Damage preview"></section>
     <nav id="action-bar" aria-label="Unit actions"></nav>
-    <section id="intent-card" aria-label="Enemy intent"></section>
-    <section id="log-card" aria-label="Battle log">
-      <h3>Battle log</h3>
-      <ul id="log"></ul>
-    </section>
+    <p id="intent-line" aria-label="Enemy intent"></p>
+    <p id="panel-foot">Forest cover, hill aim, beacon heals neighbours.
+    A Hollow badge letter is the keeper it will strike.</p>
   </aside>
 </main>
-
-<footer id="helpbar">
-  <span><b>Blue</b> move</span><span><b class="red">Red</b> attack range</span>
-  <span><b class="orange">Orange</b> blast</span>
-  <span>Forest: cover. Hill: range and aim. Beacon: heals neighbours.</span>
-  <span id="help-keys">Arrows/WASD cursor, Enter confirm, Esc back, Tab unit, Space wait</span>
-</footer>
 
 <script type="module" src="src/main.js"></script>
 </body>
