@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERWATCH: a night-watch tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <h1>EMBERWATCH</h1>
+    <p id="campaign-line">Map 1 of 3: First Bell</p>
+  </div>
+  <div id="objective" role="status">
+    <span id="objective-label">Objective</span>
+    <strong id="objective-text">Defeat the Hollow pack</strong>
+    <span id="objective-sub">Round 1</span>
+  </div>
+  <div id="top-actions">
+    <button id="btn-sound" type="button" aria-label="Toggle sound">Sound on</button>
+    <button id="btn-restart" type="button">Restart</button>
+  </div>
+</header>
+
+<section id="turn-strip-wrap" aria-label="Turn order">
+  <span id="turn-strip-label">Turn order</span>
+  <ol id="turn-strip"></ol>
+</section>
+
+<main id="stage">
+  <div id="board-wrap">
+    <canvas id="board" width="720" height="576" aria-label="Tactics board, 10 by 8 grid"></canvas>
+    <div id="banner" hidden></div>
+    <div id="title-screen" hidden>
+      <p class="title-kicker">Five signal-keepers. Three beacon towers. One long night.</p>
+      <h2>Hold the beacons<br>against the Hollow</h2>
+      <p class="title-copy">Move on blue tiles, strike on red. Flank for bonus damage,
+      take the hill for range, and read each enemy intent badge before it acts.
+      Survive all three maps and draft an upgrade between each.</p>
+      <button id="btn-start" type="button">Start the watch</button>
+      <p class="title-keys">Mouse, or arrows / WASD + Enter. Esc steps back. Tab cycles units. Space waits.</p>
+    </div>
+    <div id="overlay-screen" hidden></div>
+  </div>
+
+  <aside id="panel" aria-label="Unit and action panel">
+    <section id="unit-card"></section>
+    <section id="preview-card" aria-label="Damage preview"></section>
+    <nav id="action-bar" aria-label="Unit actions"></nav>
+    <section id="intent-card" aria-label="Enemy intent"></section>
+    <section id="log-card" aria-label="Battle log">
+      <h3>Battle log</h3>
+      <ul id="log"></ul>
+    </section>
+  </aside>
+</main>
+
+<footer id="helpbar">
+  <span><b>Blue</b> move</span><span><b class="red">Red</b> attack range</span>
+  <span><b class="orange">Orange</b> blast</span>
+  <span>Forest: cover. Hill: range and aim. Beacon: heals neighbours.</span>
+  <span id="help-keys">Arrows/WASD cursor, Enter confirm, Esc back, Tab unit, Space wait</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
