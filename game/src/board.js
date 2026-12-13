@@ -22,9 +22,9 @@ const C = {
   bridge: '#7a5a36', bridgeDark: '#543d22', bridgeLit: '#96703f',
   wall: '#55555f', wallDark: '#35353e', wallLit: '#73737f', moss: '#4a7a4a',
   ember: '#ff7a26', emberDeep: '#c7500d', bone: '#e9e2cf', boneShade: '#b8ad92',
-  ink: '#14100a', move: 'rgba(47,155,232,0.35)', moveEdge: '#8fd0ff',
-  range: 'rgba(226,59,46,0.35)', rangeEdge: '#ff8a7a',
-  blast: 'rgba(255,138,26,0.42)', blastEdge: '#ffd28a',
+  ink: '#14100a', move: 'rgba(47,155,232,0.24)', moveEdge: '#8fd0ff',
+  range: 'rgba(226,59,46,0.22)', rangeEdge: '#ff8a7a',
+  blast: 'rgba(255,138,26,0.32)', blastEdge: '#ffd28a',
   good: '#57b368', hurt: '#e23b2e', rim: 'rgba(255,178,107,0.85)',
 };
 
@@ -456,7 +456,7 @@ function drawOverlays(ctx, state) {
   const paint = (tiles, fill, edge, inset = 3) => {
     for (const t of tiles) {
       ctx.fillStyle = fill; tileRect(ctx, t.x, t.y, inset);
-      ctx.strokeStyle = edge; ctx.lineWidth = 4.5;
+      ctx.strokeStyle = edge; ctx.lineWidth = 5;
       ctx.strokeRect(t.x * TILE + inset + 2, t.y * TILE + inset + 2, TILE - inset * 2 - 4, TILE - inset * 2 - 4);
     }
   };
@@ -560,7 +560,7 @@ function drawCursor(ctx, state) {
 // Captain near 1.4x a tile, weapons and headgear far past realistic scale,
 // so every class reads at contact-sheet size.
 function unitScale(u) {
-  if (u.kind === 'captain') return 1.6;
+  if (u.kind === 'captain') return 1.76;
   if (u.kind === 'brute') return 1.44;
   if (u.kind === 'rider') return 1.27;
   return 1.34;
@@ -599,7 +599,7 @@ function drawUnit(ctx, state, u, timeMs) {
 function drawBadges(ctx, state, u) {
   const cx = u.drawX * TILE + 36;
   // HP bars float above the head, clear of the face and headgear.
-  const lift = u.kind === 'captain' ? -50 : u.kind === 'brute' ? -38 : u.kind === 'rider' ? -32 : -17;
+  const lift = u.kind === 'captain' ? -60 : u.kind === 'brute' ? -38 : u.kind === 'rider' ? -32 : -17;
   const topY = u.drawY * TILE + lift;
   drawHpBar(ctx, u, cx, topY);
   drawStatusIcons(ctx, u, cx, topY);
@@ -618,7 +618,8 @@ function drawBody(ctx, u) {
   const skin = watch ? '#f0c297' : '#ddd3ba';
 
   if (u.kind === 'rider') return drawRider(ctx, cloak, cloth, skin);
-  if (u.kind === 'brute' || u.kind === 'captain') return drawBrute(ctx, u, cloak, cloth);
+  if (u.kind === 'brute') return drawBrute(ctx, u, '#6e6250', '#a89a7d');
+  if (u.kind === 'captain') return drawBrute(ctx, u, cloak, cloth);
 
   // Cloak body: a bold trapezoid, wide at the hem, with fold shading, a
   // tattered or trimmed hem and a warm rim of beacon light down one side.
@@ -970,11 +971,18 @@ function drawRider(ctx, cloak, cloth, skin) {
 function drawBrute(ctx, u, cloak, cloth) {
   const captain = u.kind === 'captain';
   if (captain) {
-    // Ember-deep cape flaring wider than the body: boss mass
-    ctx.fillStyle = '#7a2c08';
+    // Blood-red cape flaring wider than the body, gold hem: boss mass that
+    // separates the Captain from every pale Husk around him.
+    ctx.fillStyle = '#8a1f1f';
     ctx.beginPath();
-    ctx.moveTo(-30, 2); ctx.lineTo(-21, -42); ctx.lineTo(21, -42); ctx.lineTo(30, 2);
+    ctx.moveTo(-32, 2); ctx.lineTo(-22, -44); ctx.lineTo(22, -44); ctx.lineTo(32, 2);
+    ctx.lineTo(20, -3); ctx.lineTo(8, 2); ctx.lineTo(-6, -3); ctx.lineTo(-20, 2);
     ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-31, 0); ctx.lineTo(-20, -5); ctx.lineTo(-6, 0);
+    ctx.lineTo(8, -5); ctx.lineTo(20, -5); ctx.lineTo(31, 0);
+    ctx.stroke();
   }
   // Massive shoulders and arms
   ctx.fillStyle = cloak;

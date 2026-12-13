@@ -45,8 +45,8 @@ function stageCover(api) {
   const longbow = place(state, 'longbow', 4, 4, 20); // on the hill
   place(state, 'pyrekeeper', 3, 5, 15);
   place(state, 'rider', 2, 6, 22);
-  place(state, 'husk', 6, 3, 12, 0);
-  place(state, 'husk', 7, 5, 18, 1);
+  place(state, 'husk', 6, 3, 9, 0); // wounded: the previewed 9 damage is lethal
+  place(state, 'husk', 6, 7, 18, 1); // clear of the Brute, so its horns and maul read
   place(state, 'husk', 6, 6, 9, 2);
   place(state, 'spitter', 8, 2, 15);
   place(state, 'shade', 7, 1, 16);
@@ -83,6 +83,7 @@ function stageAbility(api) {
   for (let y = 3; y <= 5; y++) for (let x = 6; x <= 8; x++) state.blastTiles.push({ x, y });
   state.preview = {
     title: 'Ember Burst catches 3 Hollow', dmg: 8, hit: 100, crit: 0, counter: null,
+    lethal: false, targetHp: huskA.hp, targetName: huskA.name, heal: false,
     mods: ['Sets every caught Hollow burning for 2 rounds', 'Warden is poisoned, Rider is rooted'],
   };
   state.previewTargetId = huskA.id;
@@ -126,8 +127,8 @@ function stageBoss(api) {
   const rider = place(state, 'rider', 7, 2, 19);
   rider.movedTiles = 5; // charge bonus live in the preview
   const captain = place(state, 'captain', 8, 2, 31); // alone on the hill above the beacon
-  place(state, 'husk', 6, 1, 14, 0);
-  place(state, 'husk', 9, 4, 18, 1);
+  place(state, 'husk', 6, 0, 14, 0); // clear of the Captain's tile
+  place(state, 'husk', 0, 7, 18, 1); // reinforcement climbing in at the foggy edge
   place(state, 'spitter', 9, 0, 15);
   place(state, 'shade', 8, 6, 10);
   place(state, 'brute', 8, 5, 26);

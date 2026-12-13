@@ -25,7 +25,8 @@ const state = {
   pendingTile: null, phaseHint: '', actions: [], log: [], floaters: [],
   upgrades: {}, tonics: 2, stats: { turns: 0, lost: 0, kills: 0, maps: 0 },
   rng: makeRng(1), seed: 1, busy: false, frozen: false, fast: false,
-  bossReinforced: false, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  bossReinforced: false, preMove: null,
+  reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
   errors: [],
 };
 window.addEventListener('error', (e) => state.errors.push(String(e.message)));
@@ -142,6 +143,7 @@ function beginUnitTurn(unit) {
   state.currentId = unit.id;
   state.inspectId = unit.id;
   state.cursor = { x: unit.x, y: unit.y };
+  state.preMove = null;
   unit.movedTiles = 0;
   unit.rootedThisTurn = !!unit.status.root;
   if (unit.cooldown > 0) unit.cooldown--;
@@ -162,6 +164,7 @@ function noteDeath(unit) {
 function endPlayerTurn() {
   const unit = current();
   if (unit && unit.rootedThisTurn) delete unit.status.root;
+  state.preMove = null;
   clearOverlays();
   state.phase = 'busy';
   state.actions = [];
@@ -204,6 +207,24 @@ function enterActionPhase(unit) {
     { id: 'tonic', label: 'Tonic (' + state.tonics + ')', note: 'Heal self 10, ends turn', disabled: state.tonics <= 0 || unit.hp >= unit.maxHp },
     { id: 'wait', label: 'Wait', note: 'End this keeper turn' },
   ];
+  // Undo is offered only before the keeper acts: back to the tile and
+  // move budget the turn started with, nothing else is rewound.
+  if (state.preMove && state.preMove.unitId === unit.id
+      && (state.preMove.x !== unit.x || state.preMove.y !== unit.y)) {
+    state.actions.push({ id: 'undo', label: 'Undo move, back to start of turn (U)', wide: true });
+  }
+  refresh();
+}
+
+function undoMove(unit) {
+  if (!state.preMove || state.preMove.unitId !== unit.id) return;
+  unit.x = state.preMove.x; unit.y = state.preMove.y;
+  unit.drawX = unit.x; unit.drawY = unit.y;
+  unit.movedTiles = 0;
+  state.preMove = null;
+  state.cursor = { x: unit.x, y: unit.y };
+  logLine(unit.name + ' steps back and reconsiders.');
+  enterMovePhase(unit);
   refresh();
 }
 
@@ -261,7 +282,14 @@ function blastArea(cx, cy) {
 
 function setPreview(attacker, target, opts = {}, title = null) {
   const p = damagePreview(state, attacker, target, opts);
-  state.preview = { ...p, title: title || (attacker.name + ' strikes ' + target.name) };
+  state.preview = {
+    ...p,
+    title: title || (attacker.name + ' strikes ' + target.name),
+    lethal: p.dmg >= target.hp,
+    targetHp: target.hp,
+    targetName: target.name,
+    heal: false,
+  };
   state.previewTargetId = target.id;
 }
 
@@ -292,6 +320,7 @@ async function onAction(id) {
     await delay(400);
     endPlayerTurn();
   } else if (id === 'back') enterActionPhase(unit);
+  else if (id === 'undo') undoMove(unit);
   else if (id === 'confirm') await confirmTarget();
 }
 
@@ -559,6 +588,10 @@ function hoverTile(x, y) {
     state.preview = {
       title: 'Ember Burst catches ' + victims.length + ' Hollow',
       dmg: 8, hit: 100, crit: 0, counter: null,
+      lethal: victims.some((v) => v.hp <= 8),
+      targetHp: victims.length ? victims[0].hp : null,
+      targetName: victims.length ? victims[0].name : null,
+      heal: false,
       mods: ['Sets every caught Hollow burning for 2 rounds'],
     };
     state.previewTargetId = victims.length ? victims[0].id : null;
@@ -577,6 +610,7 @@ async function clickTile(x, y) {
     if (x === unit.x && y === unit.y) { enterActionPhase(unit); return; }
     const node = state.moveTiles && state.moveTiles.get(key(x, y));
     if (node && !clicked) {
+      state.preMove = { unitId: unit.id, x: unit.x, y: unit.y };
       state.busy = true;
       state.moveTiles = null; state.pathPreview = null;
       await moveAlongPath(unit, node.path);
@@ -619,7 +653,9 @@ async function pickTarget(x, y, clicked) {
     const heal = 12 + (state.upgrades.mend ? 6 * state.upgrades.mend : 0);
     state.preview = {
       title: 'Mend ' + clicked.name + ': heal ' + heal + ', cleanse status',
-      dmg: heal, hit: 100, crit: 0, counter: null, mods: ['Removes burn, poison and root'],
+      dmg: heal, hit: 100, crit: 0, counter: null,
+      lethal: false, targetHp: clicked.hp, targetName: clicked.name, heal: true,
+      mods: ['Removes burn, poison and root'],
     };
     state.previewTargetId = clicked.id;
   } else if (unit.kind === 'longbow' && state.phase === 'ability') {
@@ -652,6 +688,9 @@ document.addEventListener('keydown', (e) => {
     clickTile(state.cursor.x, state.cursor.y);
   } else if (k === 'escape') {
     if (state.phase === 'attack' || state.phase === 'ability') enterActionPhase(current());
+    else if (state.phase === 'action') undoMove(current());
+  } else if (k === 'u') {
+    if (state.phase === 'action' && !state.busy) undoMove(current());
   } else if (k === 'tab') {
     e.preventDefault();
     const alive = state.units.filter((u) => u.alive);

@@ -18,6 +18,12 @@
 html,body{overflow-x:clip}
 body{
   margin:0; background:var(--slate); color:var(--bone);
+  /* Faint stars in the frame margins: the board sits under a night sky. */
+  background-image:
+    radial-gradient(circle, rgba(233,226,207,.5) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(233,226,207,.32) 1px, transparent 1.5px);
+  background-size:190px 170px, 270px 230px;
+  background-position:12px 8px, 90px 60px;
   font-family:var(--font-body); width:1280px; height:720px; margin-inline:auto;
   display:flex; flex-direction:column; padding:4px 10px; gap:3px;
 }
@@ -98,7 +104,10 @@ button:disabled{cursor:not-allowed; opacity:.45}
 .rail-keys{margin:auto 0 0; font-size:10.5px; font-weight:700; color:var(--muted); text-align:center; line-height:1.5}
 
 #board-wrap{position:relative; width:775px; height:620px; flex:none}
-#board{display:block; border-radius:6px; border:3px solid #060a10; background:#1c2735}
+#board{
+  display:block; border-radius:6px; border:4px solid #060a10; background:#1c2735;
+  box-shadow:0 0 0 2px #3a3226, 0 10px 28px rgba(0,0,0,.55);
+}
 #banner{
   position:absolute; left:50%; top:8px; transform:translateX(-50%);
   background:var(--ink); color:var(--parchment); border:3px solid var(--ember);
@@ -124,42 +133,63 @@ button:disabled{cursor:not-allowed; opacity:.45}
 #btn-start:hover,.big-action:hover{background:var(--blast)}
 .title-keys{color:var(--muted); font-size:14px; margin:0}
 
-/* Draft and endings take the whole frame: no battle HUD left behind them */
+/* Draft and endings take the whole frame: night camp scene behind, no
+   battle HUD left behind them */
 #overlay-screen{
-  position:fixed; inset:0; z-index:20; background:#10161f;
+  position:fixed; inset:0; z-index:20; background:#0e1620;
   border-top:8px solid var(--ember-deep);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:34px 80px; gap:20px;
+  text-align:center; padding:26px 60px; gap:16px; overflow:hidden;
 }
 #overlay-screen[hidden]{display:none}
+.camp-scene{position:absolute; inset:0; width:100%; height:100%}
+#overlay-screen > *:not(.camp-scene){position:relative; z-index:1}
 #overlay-screen h2{
   font-family:var(--font-display); font-size:64px; line-height:1.05; margin:0; color:var(--parchment);
+  text-shadow:0 3px 18px rgba(0,0,0,.75);
 }
-#overlay-screen .title-kicker{font-size:19px}
+#overlay-screen .title-kicker{font-size:19px; text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#overlay-screen .title-keys{
+  color:var(--bone); background:rgba(10,14,20,.62); padding:5px 16px; border-radius:20px;
+  font-weight:700;
+}
 
 #panel{
   width:410px; flex:none; background:var(--parchment); color:var(--ink);
   border-radius:var(--radius); border-bottom:5px solid var(--parchment-2);
-  padding:12px 14px; display:flex; flex-direction:column; gap:10px; overflow:hidden;
+  padding:10px 13px; display:flex; flex-direction:column; gap:8px; overflow:hidden;
 }
 #unit-card .unit-head{display:flex; align-items:center; gap:12px}
-.unit-badge{
-  width:60px; height:60px; flex:none; border-radius:50%;
+.unit-class-icon{
+  margin-left:auto; width:48px; height:48px; flex:none; border-radius:50%;
+  background:var(--parchment-2); border:2.5px solid #c9b183; color:var(--ember-deep);
   display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-display); font-size:33px; font-weight:700;
+}
+.unit-class-icon.hollow{color:#5a5148}
+.class-svg{width:32px; height:32px}
+.stat-svg{width:13px; height:13px; vertical-align:-2px; margin-right:3px; color:var(--ember-deep)}
+.unit-trait{margin:6px 0 0; font-size:13.5px; font-weight:600}
+.terrain-line{
+  margin:5px 0 0; font-size:13px; font-weight:600; color:#6b5322;
+  border-left:4px solid var(--ember); padding-left:8px;
+}
+.unit-badge{
+  width:54px; height:54px; flex:none; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:30px; font-weight:700;
   background:var(--ember); color:#fff7ea; border:3px solid var(--ink);
 }
 .unit-badge.hollow{background:var(--bone); color:var(--ink)}
 #unit-card h2{margin:0; font-family:var(--font-display); font-size:29px; line-height:1}
 #unit-card .unit-sub{margin:3px 0 0; font-size:14px; font-weight:700; color:#6b5322}
-.hp-row{display:flex; align-items:center; gap:10px; margin-top:8px}
+.hp-row{display:flex; align-items:center; gap:10px; margin-top:6px}
 .hp-bar{flex:1; height:17px; background:#c9b183; border:2px solid var(--ink); border-radius:8px; overflow:hidden}
 .hp-bar i{display:block; height:100%; background:var(--good)}
 .hp-bar i.low{background:var(--danger)}
 .hp-num{font-size:19px; font-weight:800; min-width:76px; text-align:right}
-.stat-row{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
-.stat{background:#fff6e0; border:1.5px solid #c9b183; border-radius:6px; padding:3px 9px; font-size:14px; font-weight:700}
-.stat b{font-size:16px}
+.stat-row{display:flex; gap:5px; margin-top:6px; flex-wrap:wrap}
+.stat{background:#fff6e0; border:1.5px solid #c9b183; border-radius:6px; padding:3px 6px; font-size:13px; font-weight:700; white-space:nowrap}
+.stat b{font-size:15px}
 .status-tag{background:var(--ink); color:var(--parchment); border-radius:6px; padding:3px 9px; font-size:13px; font-weight:800}
 
 /* Damage preview: the big numbers the judge reads, dominant in the narrow panel.
@@ -168,7 +198,20 @@ button:disabled{cursor:not-allowed; opacity:.45}
   background:var(--ink); color:var(--parchment); border-radius:var(--radius); padding:10px 12px;
   flex:1; display:flex; flex-direction:column; justify-content:center;
 }
+/* Ember chevron motif: the watch banner pattern, one strip per preview. */
+.preview-motif{
+  height:7px; border-radius:4px; margin-bottom:9px; opacity:.85;
+  background:repeating-linear-gradient(45deg, var(--ember) 0 7px, #7a2c08 7px 14px);
+}
 #preview-card h3{margin:0 0 6px; font-size:16px; color:var(--ember); letter-spacing:.4px}
+.preview-verdict{
+  margin:9px 0 0; font-size:15px; font-weight:800; color:var(--parchment-2);
+}
+.preview-verdict.lethal{
+  background:var(--danger); color:#fff7ea; border-radius:6px; padding:6px 10px;
+  font-size:16.5px; letter-spacing:.3px;
+}
+.preview-verdict.heal{color:#8fe3a0}
 .preview-nums{display:flex; gap:7px}
 .preview-num{flex:1; text-align:center; background:#33250f; border-radius:6px; padding:6px 2px}
 .preview-num .pn-label{display:block; font-size:12px; font-weight:800; color:var(--parchment-2)}
@@ -180,32 +223,58 @@ button:disabled{cursor:not-allowed; opacity:.45}
 #action-bar{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 #action-bar button{
   background:#fff6e0; color:var(--ink); border:2.5px solid var(--ink);
-  border-radius:var(--radius); font-size:18px; font-weight:800; padding:9px 6px;
+  border-radius:var(--radius); font-size:17.5px; font-weight:800; padding:7px 6px;
 }
 #action-bar button:hover:not(:disabled){background:var(--ember); color:#fff7ea}
 #action-bar button.primary{background:var(--ember-deep); color:#fff7ea}
-#action-bar button.wide{grid-column:1 / -1}
+#action-bar button.wide{grid-column:1 / -1; padding:5px 6px; font-size:15.5px}
 #action-bar .btn-note{display:block; font-size:12px; font-weight:700; opacity:.75}
 
 #intent-line{margin:0; font-size:15px; font-weight:800; color:var(--ember-deep)}
 #panel-foot{
-  margin:0; border-top:2px solid #c9b183; padding-top:8px;
-  font-size:13.5px; line-height:1.45; font-weight:600; color:#6b5322;
+  margin:0; border-top:2px solid #c9b183; padding-top:6px;
+  font-size:13px; line-height:1.4; font-weight:600; color:#6b5322;
 }
+#panel.many-actions #panel-foot{display:none}
 
-/* Draft: three big upgrade cards full width, squad roster beneath */
-.draft-cards{display:flex; gap:22px; width:100%}
+/* Draft: three upgrade cards over the camp scene, squad roster beneath.
+   Cards stay narrow enough that beacon, pines and campfire frame them. */
+.draft-cards{display:flex; gap:22px; width:100%; max-width:960px}
 .draft-card{
   flex:1; background:var(--parchment); color:var(--ink); border:3px solid var(--ink);
   border-bottom:7px solid var(--parchment-2);
-  border-radius:12px; padding:30px 24px 34px; text-align:center;
+  border-radius:12px; padding:0 0 26px; text-align:center; overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
 }
 .draft-card:hover{border-color:var(--ember); transform:translateY(-4px)}
-.draft-card .draft-glyph{font-family:var(--font-display); font-size:76px; line-height:1; color:var(--ember-deep); display:block}
-.draft-card h3{font-family:var(--font-display); font-size:34px; margin:12px 0 8px}
-.draft-card p{font-size:19px; line-height:1.45; margin:0}
-.roster-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
-.roster-chip{background:var(--slate-2); border:1.5px solid var(--line); color:var(--bone); border-radius:6px; padding:8px 16px; font-size:17px; font-weight:700}
+.draft-band{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  height:138px; margin-bottom:16px;
+  background-image:radial-gradient(circle, rgba(242,227,194,.35) 1.2px, transparent 1.8px);
+  background-size:26px 26px;
+}
+.draft-art{width:128px; height:128px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.draft-card .draft-glyph{
+  position:absolute; top:10px; right:12px; width:38px; height:38px; border-radius:50%;
+  background:var(--parchment); color:var(--ember-deep); border:2.5px solid var(--ink);
+  font-family:var(--font-display); font-size:22px; font-weight:700; line-height:35px;
+}
+.draft-card h3{font-family:var(--font-display); font-size:34px; margin:0 18px 8px}
+.draft-card p{font-size:19px; line-height:1.45; margin:0 24px}
+.roster-row{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.roster-chip{
+  background:rgba(26,36,49,.92); border:1.5px solid var(--line); color:var(--bone);
+  border-radius:8px; padding:5px 9px; font-size:14.5px; font-weight:700;
+  display:flex; align-items:center; gap:7px; white-space:nowrap;
+}
+.roster-initial{
+  width:25px; height:25px; border-radius:50%; background:var(--ember); color:#fff7ea;
+  border:2px solid var(--ink); font-family:var(--font-display); font-size:15px;
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.roster-hp{width:36px; height:8px; background:#0a0f16; border-radius:4px; overflow:hidden; flex:none}
+.roster-hp i{display:block; height:100%; background:var(--good)}
+.roster-hp i.low{background:var(--danger)}
 .grade-big{font-family:var(--font-display); font-size:140px; line-height:1; color:var(--ember)}
 .end-stats{display:flex; gap:34px; font-size:20px; font-weight:700}
 .end-stats b{display:block; font-family:var(--font-display); font-size:46px; color:var(--parchment)}
