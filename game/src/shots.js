@@ -50,7 +50,7 @@ function stageCover(api) {
   place(state, 'husk', 6, 6, 9, 2);
   place(state, 'spitter', 8, 2, 15);
   place(state, 'shade', 7, 1, 16);
-  place(state, 'brute', 8, 5, 28);
+  place(state, 'brute', 8, 4, 28); // centre-right, so the boss mass reads on the cover
   finishStaging(api, longbow);
   api.enterMovePhase(longbow);
   state.cursor = { x: 6, y: 3 };

@@ -1,4 +1,4 @@
-// EMBERWATCH board renderer: textured night-mountain tiles (seeded speckle,
+// EMBERWATCH board renderer: textured dawn-mountain tiles (seeded speckle,
 // grass, worn stone path, layered pines, contoured hills, mossy ruin walls,
 // a lit beacon tower with a light pool), fog creeping in from the edges,
 // big characterful units, blue move tiles, red attack range, orange blast,
@@ -13,17 +13,20 @@ import { key } from './rules.js';
 export const TILE = 72;
 const DISPLAY_SCALE = 77.5 / 72;
 
+// Dawn palette (v3): warm moss and stone ground instead of night slate, so
+// terrain, orange keepers and bone Hollow separate at contact-sheet size.
+// Blue move and red range overlays keep their meaning against the warm ground.
 const C = {
-  plainA: '#31455e', plainB: '#223248', path: '#5d5648', pathLight: '#7d7460',
-  grass: '#2f5a3e', grassLit: '#3f7350', pebble: '#78828f', crack: 'rgba(8,12,18,0.55)',
-  forest: '#1d382b', pine: '#2e6b4a', pineLit: '#43915f', pineDark: '#173d28',
-  hill: '#453d30', hillTop: '#66583f', hillFace: '#50452f', rock: '#5f5b52',
-  water: '#16425c', waterDeep: '#0f3049', waterLine: '#3d8ab5', foam: '#bfe0ee',
-  bridge: '#7a5a36', bridgeDark: '#543d22', bridgeLit: '#96703f',
-  wall: '#55555f', wallDark: '#35353e', wallLit: '#73737f', moss: '#4a7a4a',
-  ember: '#ff7a26', emberDeep: '#c7500d', bone: '#e9e2cf', boneShade: '#b8ad92',
-  ink: '#14100a', move: 'rgba(47,155,232,0.24)', moveEdge: '#8fd0ff',
-  range: 'rgba(226,59,46,0.22)', rangeEdge: '#ff8a7a',
+  plainA: '#71804f', plainB: '#52623a', path: '#a08b62', pathLight: '#bfa87c',
+  grass: '#4a7a44', grassLit: '#639654', pebble: '#9a9484', crack: 'rgba(30,28,16,0.55)',
+  forest: '#2c5238', pine: '#35754e', pineLit: '#4da368', pineDark: '#1f4530',
+  hill: '#8a7148', hillTop: '#b08d55', hillFace: '#755c38', rock: '#8d867a',
+  water: '#2a7fa3', waterDeep: '#1c5d7d', waterLine: '#6fc3e0', foam: '#e2f2f8',
+  bridge: '#966f3d', bridgeDark: '#6b4c26', bridgeLit: '#b98a4d',
+  wall: '#7d7a72', wallDark: '#4c4a44', wallLit: '#9d9a92', moss: '#5c8a52',
+  ember: '#ff7a26', emberDeep: '#c7500d', bone: '#f2ead6', boneShade: '#8d8271',
+  ink: '#14100a', move: 'rgba(30,130,220,0.38)', moveEdge: '#c9ecff',
+  range: 'rgba(220,50,35,0.36)', rangeEdge: '#ffb0a3',
   blast: 'rgba(255,138,26,0.32)', blastEdge: '#ffd28a',
   good: '#57b368', hurt: '#e23b2e', rim: 'rgba(255,178,107,0.85)',
 };
@@ -89,8 +92,8 @@ function drawFog(ctx, state, timeMs, front) {
     : [[-60, 60, 300, 90], [W + 40, 130, 320, 100], [-50, H - 90, 320, 110],
        [W + 50, H - 70, 340, 110], [W / 2, -70, 420, 90], [W / 2, H + 60, 460, 100]];
   ctx.fillStyle = front
-    ? 'rgba(196,214,230,' + (0.055 * thick) + ')'
-    : 'rgba(196,214,230,' + (0.075 * thick) + ')';
+    ? 'rgba(255,222,180,' + (0.055 * thick) + ')'
+    : 'rgba(255,222,180,' + (0.075 * thick) + ')';
   banks.forEach(([cx, cy, rx, ry], i) => {
     const ox = drift * (i % 2 ? -1 : 1);
     for (const [fx, fy, fr] of [[0, 0, 1], [-0.45, 0.18, 0.62], [0.45, 0.14, 0.7], [0.1, -0.22, 0.55]]) {
@@ -560,10 +563,10 @@ function drawCursor(ctx, state) {
 // Captain near 1.4x a tile, weapons and headgear far past realistic scale,
 // so every class reads at contact-sheet size.
 function unitScale(u) {
-  if (u.kind === 'captain') return 1.76;
-  if (u.kind === 'brute') return 1.44;
-  if (u.kind === 'rider') return 1.27;
-  return 1.34;
+  if (u.kind === 'captain') return 1.84;
+  if (u.kind === 'brute') return 1.52;
+  if (u.kind === 'rider') return 1.34;
+  return 1.42;
 }
 
 function drawUnit(ctx, state, u, timeMs) {
@@ -611,10 +614,22 @@ function ring(ctx, cx, cy, r, color, width) {
   ctx.beginPath(); ctx.ellipse(cx, cy, r, r * 0.34, 0, 0, 7); ctx.stroke();
 }
 
+// One cloak colour per keeper class (v3), so the five keepers tell apart
+// by colour as well as silhouette when the cover is shrunk small. Ember
+// trim, hood and ring still mark them all as the watch.
+const CLASS_CLOAK = {
+  warden: ['#c7500d', '#ff7a26'],
+  longbow: ['#3f6b35', '#5c9448'],
+  pyrekeeper: ['#6e2f4f', '#9c4470'],
+  mender: ['#1f6b6b', '#2f9494'],
+  rider: ['#8a4a1d', '#c97a35'],
+};
+
 function drawBody(ctx, u) {
   const watch = u.side === 'watch';
-  const cloak = watch ? C.emberDeep : u.kind === 'shade' ? '#232c3a' : C.boneShade;
-  const cloth = watch ? C.ember : u.kind === 'shade' ? '#3d4a5f' : C.bone;
+  const [classDeep, classCloth] = CLASS_CLOAK[u.kind] || [C.emberDeep, C.ember];
+  const cloak = watch ? classDeep : u.kind === 'shade' ? '#232c3a' : C.boneShade;
+  const cloth = watch ? classCloth : u.kind === 'shade' ? '#3d4a5f' : C.bone;
   const skin = watch ? '#f0c297' : '#ddd3ba';
 
   if (u.kind === 'rider') return drawRider(ctx, cloak, cloth, skin);

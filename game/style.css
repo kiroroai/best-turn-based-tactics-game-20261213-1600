@@ -1,15 +1,15 @@
-/* Hallmark stamp: custom night-watch direction from build brief, genre playful/tactics.
-   Tokens first. Ember orange is the watch, bone white is the Hollow, parchment panels,
-   one blue for movement, red only for danger. No gradient, no glass, no emoji icons.
+/* Hallmark stamp: custom dawn-watch direction from build brief, genre playful/tactics.
+   Tokens first. Warm bark frame around a dawn board, parchment panels, one blue for
+   movement, red only for danger. No gradient, no glass, no emoji icons.
    Layout reason: the board is the game, so it takes the frame; the side panel is a
    narrow 410px column (32% of 1280) holding only the unit, the big preview numbers
    and the actions. Legend and campaign progress live in the slim left rail. */
 :root{
-  --slate:#121922; --slate-2:#1a2431; --slate-3:#232f40;
+  --slate:#1d1a12; --slate-2:#2a2517; --slate-3:#38301d;
   --parchment:#f2e3c2; --parchment-2:#e6d2a8; --ink:#241a0e;
   --ember:#ff7a26; --ember-deep:#c7500d; --bone:#e9e2cf;
   --move-blue:#2f9be8; --danger:#e23b2e; --blast:#ff9a1f;
-  --good:#57b368; --muted:#9fb0c3; --line:#33435a;
+  --good:#57b368; --muted:#cbb98f; --line:#55482a;
   --font-display:Georgia,"Times New Roman",serif;
   --font-body:"Segoe UI",system-ui,-apple-system,sans-serif;
   --radius:8px;
@@ -18,10 +18,10 @@
 html,body{overflow-x:clip}
 body{
   margin:0; background:var(--slate); color:var(--bone);
-  /* Faint stars in the frame margins: the board sits under a night sky. */
+  /* Faint embers in the frame margins: the board sits by beacon light. */
   background-image:
-    radial-gradient(circle, rgba(233,226,207,.5) 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(233,226,207,.32) 1px, transparent 1.5px);
+    radial-gradient(circle, rgba(255,178,107,.45) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,178,107,.28) 1px, transparent 1.5px);
   background-size:190px 170px, 270px 230px;
   background-position:12px 8px, 90px 60px;
   font-family:var(--font-body); width:1280px; height:720px; margin-inline:auto;
@@ -105,7 +105,7 @@ button:disabled{cursor:not-allowed; opacity:.45}
 
 #board-wrap{position:relative; width:775px; height:620px; flex:none}
 #board{
-  display:block; border-radius:6px; border:4px solid #060a10; background:#1c2735;
+  display:block; border-radius:6px; border:4px solid #14100a; background:#59683f;
   box-shadow:0 0 0 2px #3a3226, 0 10px 28px rgba(0,0,0,.55);
 }
 #banner{
