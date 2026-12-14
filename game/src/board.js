@@ -25,8 +25,8 @@ const C = {
   bridge: '#966f3d', bridgeDark: '#6b4c26', bridgeLit: '#b98a4d',
   wall: '#7d7a72', wallDark: '#4c4a44', wallLit: '#9d9a92', moss: '#5c8a52',
   ember: '#ff7a26', emberDeep: '#c7500d', bone: '#f2ead6', boneShade: '#8d8271',
-  ink: '#14100a', move: 'rgba(30,130,220,0.38)', moveEdge: '#c9ecff',
-  range: 'rgba(220,50,35,0.36)', rangeEdge: '#ffb0a3',
+  ink: '#14100a', move: 'rgba(30,130,220,0.32)', moveEdge: '#c9ecff',
+  range: 'rgba(220,50,35,0.30)', rangeEdge: '#ffb0a3',
   blast: 'rgba(255,138,26,0.32)', blastEdge: '#ffd28a',
   good: '#57b368', hurt: '#e23b2e', rim: 'rgba(255,178,107,0.85)',
 };
@@ -583,10 +583,14 @@ function drawUnit(ctx, state, u, timeMs) {
   ctx.beginPath(); ctx.ellipse(cx + 3, baseY + 3, 27 * scale, 7.5, 0, 0, 7); ctx.fill();
   if (isCurrent) {
     const pulse = state.reducedMotion ? 0 : Math.sin(timeMs / 300 + 3.6) * 3.2;
-    ring(ctx, cx, baseY + 2, 33 + pulse, C.ember, 4.5);
-    ring(ctx, cx, baseY + 2, 38 + pulse * 1.6, 'rgba(255,122,38,0.35)', 2.5);
+    // White outer ring so the acting keeper is found at thumbnail size.
+    ring(ctx, cx, baseY + 2, 40 + pulse * 1.6, 'rgba(255,255,255,0.9)', 3);
+    ring(ctx, cx, baseY + 2, 34 + pulse, C.ember, 5.5);
   }
-  if (isTarget) ring(ctx, cx, baseY + 2, 33, C.hurt, 4.5);
+  if (isTarget) {
+    ring(ctx, cx, baseY + 2, 39, 'rgba(255,255,255,0.9)', 3);
+    ring(ctx, cx, baseY + 2, 34, C.hurt, 5.5);
+  }
   if (u.side === 'watch') ring(ctx, cx, baseY + 2, 27, 'rgba(255,122,38,0.7)', 3);
   else ring(ctx, cx, baseY + 2, 27, 'rgba(233,226,207,0.6)', 3);
 
